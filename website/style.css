@@ -1,0 +1,57 @@
+:root{--bg:#070708;--panel:#111113;--panel2:#19191c;--line:#ffffff17;--muted:#99999f;--white:#f7f7f8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% -20%,#333338 0,#121214 34%,#070708 70%);color:var(--white);font:14px Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-card{width:min(420px,100%);padding:30px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#202023,#101012 72%);box-shadow:0 18px 55px #0008}
+.login-brand,.brand{display:flex;align-items:center;gap:12px}
+.login-brand{margin-bottom:28px}
+.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#fff,#999);color:#080808;display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 5px 24px #fff2}
+.brand b,.login-brand b{font-size:15px}
+.brand small,.login-brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.8px}
+.eyebrow{color:#aaa;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:10px}
+.login-title{font-size:27px;letter-spacing:-1px;margin:0 0 8px}
+.login-copy{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 22px}
+.login-field{display:block;margin:15px 0}
+.login-field span{display:block;font-size:11px;color:#bbb;margin-bottom:7px}
+.login-field input,.fg-input{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#080809;color:white;outline:none}
+.login-field input:focus,.fg-input:focus{border-color:#aaa}
+.btn{border:1px solid #ffffff28;background:#ffffff0a;color:#fff;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:600;margin:4px 5px 0 0}
+.btn.primary{background:linear-gradient(#fff,#d2d2d5);color:#080808;border-color:white}
+.login-submit{width:100%;margin:12px 0 0;padding:12px}
+.login-switch{text-align:center;color:var(--muted);font-size:12px;margin:18px 0 0}
+.login-switch button{border:0;background:none;color:white;text-decoration:underline;cursor:pointer}
+.login-error{color:#ffaaaa;font-size:11px;min-height:16px;margin-top:10px}
+#appShell{display:none}
+.app{display:grid;grid-template-columns:238px 1fr;max-width:1400px;margin:auto;min-height:100vh}
+.side{padding:23px 15px;border-right:1px solid var(--line);background:#0a0a0c;display:flex;flex-direction:column;gap:24px}
+.label{font-size:10px;color:#707077;letter-spacing:1.6px;padding:0 10px 7px}
+.nav{display:grid;gap:4px}
+.nav button{border:1px solid transparent;background:none;color:#aaa;padding:10px;border-radius:10px;text-align:left;font-size:12px}
+.nav button:hover,.nav button.active{background:linear-gradient(100deg,#ffffff18,#ffffff08);border-color:var(--line);color:white}
+.nav button span{display:inline-block;width:25px;color:#ddd}
+.main{padding:27px clamp(16px,4vw,48px)}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;color:var(--muted);font-size:12px}
+.profile{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#ffffff09;color:#eee}
+.page{display:none}
+.page.active{display:block}
+h1{font-size:32px;letter-spacing:-1px;margin:0 0 7px}
+h2{font-size:23px;margin:0 0 8px}
+h3{font-size:13px;margin:0}
+.sub{color:var(--muted);margin:0 0 24px;font-size:13px}
+.hero,.card,.stat{border:1px solid var(--line);background:linear-gradient(145deg,#202023,#101012 72%);box-shadow:0 18px 55px #0008,inset 0 1px #ffffff0b;border-radius:17px}
+.hero{padding:25px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:16px 0}
+.stat{padding:15px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:25px;margin:7px 0}
+.card{padding:18px;margin-bottom:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 0}
+.row:first-of-type{margin-top:10px}
+.pill{font-size:10px;border:1px solid var(--line);border-radius:20px;padding:4px 8px;color:#ddd}
+.pill.good{color:#baf0cf}
+.inline-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.toast{position:fixed;right:20px;bottom:20px;background:#eee;color:#111;padding:12px 16px;border-radius:10px;opacity:0;transition:.2s}
+.toast.show{opacity:1}
+@media(max-width:750px){.app{grid-template-columns:1fr}.side{display:none}.stats{grid-template-columns:1fr}}

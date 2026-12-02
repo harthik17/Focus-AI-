@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FocusGuard AI</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="logo">F</div>
+        <div><b>FocusGuard AI</b><small>STAY IN YOUR FLOW</small></div>
+      </div>
+      <div class="eyebrow">YOUR PERSONAL FOCUS SPACE</div>
+      <h1 class="login-title" id="authHeading">Welcome back.</h1>
+      <p class="login-copy" id="authDescription">Sign in with Firebase to sync your FocusGuard AI workspace.</p>
+      <form id="authForm">
+        <label class="login-field">
+          <span>Email address</span>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        </label>
+        <label class="login-field">
+          <span>Password</span>
+          <input id="password" type="password" placeholder="Minimum 6 characters" autocomplete="current-password" minlength="6" required>
+        </label>
+        <button class="btn primary login-submit" id="loginBtn" type="submit">Sign in</button>
+        <button class="btn login-submit" id="signupBtn" type="button">Create account</button>
+        <div class="login-error" id="authError" role="alert"></div>
+      </form>
+    </div>
+  </section>
+
+  <div id="appShell">
+    <div class="app">
+      <aside class="side">
+        <div class="brand">
+          <div class="logo">F</div>
+          <div><b>FocusGuard AI</b><small>FIREBASE CONNECTED</small></div>
+        </div>
+        <div>
+          <div class="label">WORKSPACE</div>
+          <nav class="nav">
+            <button class="active" data-page="home"><span>⌂</span>Overview</button>
+            <button data-page="timers"><span>⏱</span>Set Timer Sync</button>
+            <button data-page="settings"><span>⚙</span>Account</button>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header>
+          <div>FocusGuard / <b id="crumb" style="color:white">Overview</b></div>
+          <button class="profile" id="userBadge">◉ &nbsp; Signed in</button>
+        </header>
+
+        <section class="page active" id="home">
+          <div class="eyebrow">CLOUD WORKSPACE</div>
+          <h1>Make room for what matters.</h1>
+          <p class="sub">Your FocusGuard AI account is connected to Firebase Authentication and Cloud Firestore.</p>
+          <div class="hero">
+            <div class="eyebrow">● FIRESTORE SYNC ACTIVE</div>
+            <h2>Connected to focus-ai-7951e</h2>
+            <p class="sub" style="margin-bottom:12px">User profile, site timers, and activity sync securely under your UID.</p>
+            <button class="btn primary" id="testFirestoreBtn" type="button">Verify Firestore Save</button>
+            <button class="btn" id="logoutBtn" type="button">Sign out</button>
+          </div>
+          <div class="stats">
+            <div class="stat"><small>Signed-in user</small><strong id="statEmail" style="font-size:15px">—</strong></div>
+            <div class="stat"><small>Synced timers</small><strong id="statTimers">0</strong></div>
+            <div class="stat"><small>Firestore status</small><strong id="statSync" style="font-size:15px">Ready</strong></div>
+          </div>
+        </section>
+
+        <section class="page" id="timers">
+          <div class="eyebrow">DAILY WELLBEING</div>
+          <h1>Synced Site Timers</h1>
+          <p class="sub">Save a website timer directly to your Firestore profile.</p>
+          <div class="card">
+            <div class="inline-form">
+              <input id="webTimerDomain" class="fg-input" placeholder="e.g. youtube.com">
+              <input id="webTimerLimit" class="fg-input" type="number" min="1" max="1440" value="15" style="max-width:120px">
+              <button class="btn primary" id="addWebTimerBtn" type="button">Save to Firestore</button>
+            </div>
+            <div id="webTimersList"></div>
+          </div>
+        </section>
+
+        <section class="page" id="settings">
+          <div class="eyebrow">ACCOUNT</div>
+          <h1>Firebase Account</h1>
+          <p class="sub">Session persisted via Firebase Authentication.</p>
+          <div class="card">
+            <div class="row"><div><b>User ID</b><small id="accountUid">—</small></div><span class="pill good">Verified</span></div>
+            <div class="row"><div><b>Email</b><small id="accountEmail">—</small></div><button class="btn" id="settingsLogoutBtn" type="button">Sign out</button></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

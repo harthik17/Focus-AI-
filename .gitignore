@@ -1,0 +1,9 @@
+backend/node_modules/
+backend/.env
+backend/data/db.json
+backend/data/db.json.tmp
+website/node_modules/
+website/.env
+website/.env.local
+website/.env.*.local
+website/dist/

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FocusGuard AI</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+<section class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="logo">F</div>
+      <div><b>FocusGuard AI</b><small>STAY IN YOUR FLOW</small></div>
+    </div>
+    <div class="eyebrow">YOUR PERSONAL FOCUS SPACE</div>
+    <h1 class="login-title" id="authHeading">Welcome back.</h1>
+    <p class="login-copy" id="authDescription">Sign in to continue to your focused workspace.</p>
+    <form id="authForm">
+      <label class="login-field"><span>Email address</span><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+      <label class="login-field"><span>Password</span><input id="authPassword" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="6" required></label>
+      <button class="btn primary login-submit" id="authSubmit" type="submit">Sign in</button>
+      <div class="login-error" id="authError" role="alert"></div>
+    </form>
+    <p class="login-switch"><span id="authSwitchText">Don't have an account?</span> <button type="button" id="authSwitch">Create account</button></p>
+  </div>
+</section>
+
+<div id="appShell">
+  <div class="app">
+    <aside class="side" id="side">
+      <div class="brand">
+        <div class="logo">F</div>
+        <div><b>FocusGuard AI</b><small>STAY IN YOUR FLOW</small></div>
+      </div>
+      <div>
+        <div class="label">WORKSPACE</div>
+        <nav class="nav">
+          <button class="active" data-page="home"><span>⌂</span>Overview</button>
+          <button data-page="cleaner"><span>✧</span>Distraction Remover</button>
+        </nav>
+      </div>
+      <div>
+        <div class="label">FOCUS TOOLS</div>
+        <nav class="nav">
+          <button data-page="blocker"><span>⊘</span>Website Blocker</button>
+          <button data-page="siteTimer"><span>⏱</span>Set Timer</button>
+          <button data-page="activity"><span>◫</span>Activity Monitor</button>
+          <button data-page="analytics"><span>▥</span>Productivity Analytics</button>
+        </nav>
+      </div>
+      <div>
+        <div class="label">PREFERENCES</div>
+        <nav class="nav">
+          <button data-page="settings"><span>⚙</span>Settings</button>
+        </nav>
+      </div>
+      <div class="sidefoot">
+        <b>✦ Your focus journey</b>
+        <p>Build better browsing habits, one clean page at a time.</p>
+        <div class="progress"><i id="sideGoalBar"></i></div>
+        <small id="sideGoalLabel">Focus score · 40%</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header>
+        <div><button class="btn" id="menu">☰</button> FocusGuard / <b id="crumb" style="color:white">Overview</b></div>
+        <button class="profile" id="workspaceBadge">◉ &nbsp; Local DB ready</button>
+      </header>
+
+      <section class="page active" id="home">
+        <div class="eyebrow">YOUR PERSONAL FOCUS SPACE</div>
+        <h1>Make room for what matters.</h1>
+        <p class="sub">A quieter web starts with one intentional choice.</p>
+        <div class="hero">
+          <div class="eyebrow">● FOCUSGUARD IS READY</div>
+          <h2>Clean the noise. Keep the value.</h2>
+          <p>Scan a webpage, pick distractions to hide, or restore everything in one simple place.</p>
+          <button class="btn primary" data-go="cleaner">✧ Open Distraction Remover</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>Pages cleaned</small><strong id="homePagesCleaned">0</strong><small id="homePagesSub">Scan a page to start</small></div>
+          <div class="stat"><small>Distractions hidden</small><strong id="homeHiddenCount">0</strong><small id="homeHiddenSites">Across 0 websites</small></div>
+          <div class="stat"><small>Time reclaimed</small><strong id="homeTimeReclaimed">0m</strong><small>Estimated from cleanups</small></div>
+          <div class="stat"><small>Focus score</small><strong id="homeFocusScore">40/100</strong><small>Updated from local DB</small></div>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Recent page cleanups</h3>
+            <div id="homeRecentCleanups"><div class="empty">No cleanups recorded yet. Scan a webpage to start.</div></div>
+          </div>
+          <div class="card">
+            <h3>Active protection</h3>
+            <h2 style="margin-top:16px" id="homeProtectionCount">0 <small style="color:#999">rules</small></h2>
+            <div class="progress"><i id="homeGoalBar" style="width:0%"></i></div>
+            <small style="color:#999" id="homeProtectionSummary">Add blocked sites, whitelist rules, or element rules.</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="cleaner">
+        <div class="eyebrow">ALL-IN-ONE MODULE</div>
+        <h1>Distraction Remover</h1>
+        <p class="sub">Scan a page, pick items directly, or restore what you hid — all in one place.</p>
+
+        <div class="card search-only-card">
+          <div class="search-only-head">
+            <div>
+              <h3>Search Bar Only</h3>
+              <p class="sub" style="margin:4px 0 0">Hide everything on the webpage except the search bar.</p>
+            </div>
+            <button type="button" class="toggle-pill" id="searchOnlyToggle" aria-pressed="false">OFF</button>
+          </div>
+          <small id="searchOnlyStatus" class="muted-note">Turn ON to focus strictly on searching without feeds or distractions.</small>
+        </div>
+
+        <div class="card">
+          <h3>1. Scan &amp; hide on this page</h3>
+          <div class="url" id="currentTabUrl">🌐 &nbsp; Current active Chrome tab</div>
+          <div class="inline-form">
+            <button class="btn primary" id="scan">⌕ Scan page</button>
+            <button class="btn" id="clean">✧ Hide selected</button>
+            <button class="btn" id="undo">↶ Restore page</button>
+          </div>
+          <div class="summary-strip">
+            <span class="pill good">Study / Research: <b id="ess">0</b></span>
+            <span class="pill warn">Supporting: <b id="opt">0</b></span>
+            <span class="pill">Distracting: <b id="dis">0</b></span>
+            <span id="scanstatus" class="muted-note">Ready to scan</span>
+          </div>
+          <div id="elements"><div class="empty">Click “Scan page” to see what can be hidden on this tab.</div></div>
+        </div>
+
+        <div class="card">
+          <h3>2. Pick an item directly on the page</h3>
+          <p class="sub" style="margin:6px 0 12px">Turn on pick mode, hover over anything distracting on the website, and click it to hide it.</p>
+          <button class="btn primary" id="pickStart">⌖ Pick element</button>
+          <button class="btn" id="pickStop">Stop picking</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+            <h3>3. Saved hidden items</h3>
+            <button class="btn" id="restoreAllBtn">Restore all sites</button>
+          </div>
+          <p class="sub" style="margin:0 0 10px">Hidden elements stay hidden on each site until you restore them.</p>
+          <div id="savedRulesList"><div class="empty">No hidden items saved yet.</div></div>
+        </div>
+      </section>
+
+      <section class="page" id="blocker">
+        <div class="eyebrow">STRICT FOCUS LOCK</div>
+        <h1>Website Blocker</h1>
+        <p class="sub">Block websites strictly until your fixed timer ends — no temporary bypass.</p>
+        <div class="card">
+          <div class="lock-banner" id="blockerLockStatus">Unlocked — choose a duration and lock sites.</div>
+          <div class="inline-form" style="margin-top:10px">
+            <button type="button" class="btn dur-btn" data-mins="15">15m</button>
+            <button type="button" class="btn dur-btn" data-mins="30">30m</button>
+            <button type="button" class="btn dur-btn active" data-mins="60">1h</button>
+            <button type="button" class="btn dur-btn" data-mins="120">2h</button>
+            <button type="button" class="btn dur-btn" data-mins="240">4h</button>
+          </div>
+          <div class="inline-form">
+            <input id="blockDurationMin" class="fg-input" type="number" min="1" max="1440" value="60" placeholder="Minutes">
+            <button type="button" class="btn primary" id="lockBlockBtn">Lock for 60 min</button>
+          </div>
+          <div class="row"><div><b>Enable website blocking</b><small>Locks selected categories and domains until timer ends.</small></div><button class="toggle" data-blocker="enabled"></button></div>
+          <div class="row"><div><b>Social media category</b><small>Facebook, Instagram, X, TikTok, Reddit.</small></div><button class="toggle" data-blocker="social"></button></div>
+          <div class="row"><div><b>Entertainment category</b><small>YouTube, Netflix, Twitch, Hulu, Prime Video.</small></div><button class="toggle" data-blocker="entertainment"></button></div>
+          <div class="inline-form" style="margin-top:12px">
+            <input id="site" class="fg-input" placeholder="Add website domain (e.g. youtube.com)">
+            <button class="btn primary" id="addsite">Add site</button>
+          </div>
+          <div id="sites" class="chip-list"></div>
+        </div>
+      </section>
+
+      <section class="page" id="siteTimer">
+        <div class="eyebrow">DAILY WELLBEING</div>
+        <h1>Set Timer</h1>
+        <p class="sub">Set daily site limits, active weekdays, reminders, and a 10-second mindful pause before opening.</p>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <h3 id="timerFormHeading">Create daily site timer</h3>
+            <button type="button" class="btn" id="cancelEditTimerBtn" style="display:none">Cancel edit</button>
+          </div>
+          <div class="inline-form" style="margin-top:12px">
+            <input id="timerDomains" class="fg-input" placeholder="Websites (e.g. youtube.com, instagram.com)">
+            <button type="button" class="btn" id="timerUseCurrentBtn">Use current site</button>
+          </div>
+          <div class="inline-form">
+            <input id="timerName" class="fg-input" placeholder="Timer name (optional, e.g. Social Break)">
+          </div>
+
+          <div class="timer-label">Active days</div>
+          <div class="day-pills" id="timerDays">
+            <button type="button" class="day-pill active" data-day="0">S</button>
+            <button type="button" class="day-pill active" data-day="1">M</button>
+            <button type="button" class="day-pill active" data-day="2">T</button>
+            <button type="button" class="day-pill active" data-day="3">W</button>
+            <button type="button" class="day-pill active" data-day="4">T</button>
+            <button type="button" class="day-pill active" data-day="5">F</button>
+            <button type="button" class="day-pill active" data-day="6">S</button>
+          </div>
+
+          <div class="timer-label">Daily limit (HH : MM)</div>
+          <div class="hhmm-row">
+            <input id="timerHours" class="fg-input hhmm-input" type="number" min="0" max="23" value="0" aria-label="Hours">
+            <span class="hhmm-sep">:</span>
+            <input id="timerMinutes" class="fg-input hhmm-input" type="number" min="0" max="59" value="15" aria-label="Minutes">
+          </div>
+
+          <div class="row">
+            <div><b>Pause before site opens</b><small>Show a 10-second mindful countdown before entering the site.</small></div>
+            <button type="button" class="toggle on" id="timerPauseToggle"></button>
+          </div>
+          <div class="row">
+            <div><b>Time reminders</b><small>Warn 5 minutes and 1 minute before your daily timer ends.</small></div>
+            <button type="button" class="toggle on" id="timerReminderToggle"></button>
+          </div>
+
+          <button type="button" class="btn primary" id="saveTimerBtn" style="margin-top:12px">Save timer</button>
+        </div>
+
+        <div class="card">
+          <h3>Active timers</h3>
+          <div id="siteTimersList"><div class="empty">No site timers yet. Create one above.</div></div>
+        </div>
+      </section>
+
+      <section class="page" id="activity">
+        <div class="eyebrow">AWARENESS</div>
+        <h1>Activity Monitor</h1>
+        <p class="sub">Review cleanups, restorations, and blocked distractions stored in your local DB.</p>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h3>Recent events</h3>
+            <button class="btn" id="clearActivityBtn">Clear history</button>
+          </div>
+          <div id="activityList"><div class="empty">No activity recorded yet.</div></div>
+        </div>
+      </section>
+
+      <section class="page" id="analytics">
+        <div class="eyebrow">YOUR PROGRESS</div>
+        <h1>Productivity Analytics</h1>
+        <p class="sub">Measure consistency from your local DB history.</p>
+        <div class="stats">
+          <div class="stat"><small>Pages cleaned</small><strong id="anPagesCleaned">0</strong></div>
+          <div class="stat"><small>Distractions hidden</small><strong id="anHiddenTotal">0</strong></div>
+          <div class="stat"><small>Time reclaimed</small><strong id="anTimeReclaimed">0m</strong></div>
+          <div class="stat"><small>Sites cleaned</small><strong id="anSitesCleaned">0</strong></div>
+        </div>
+        <div class="card">
+          <h3 id="anGoalHeading">Focus protection score · 40%</h3>
+          <div class="progress"><i id="anGoalBar" style="width:40%"></i></div>
+          <small style="color:#999" id="anGoalSub">Calculated from cleanups and active site rules</small>
+        </div>
+      </section>
+
+      <section class="page" id="settings">
+        <div class="eyebrow">MAKE IT YOURS</div>
+        <h1>Settings</h1>
+        <p class="sub">Control how FocusGuard works on your browser.</p>
+        <div class="card">
+          <div class="row"><div><b>Glossy monochrome theme</b><small>Black surfaces, white highlights and subtle borders.</small></div><span class="pill good">Active</span></div>
+          <div class="row"><div><b>Ask permission before scanning</b><small>Website access should be transparent.</small></div><button class="toggle on" data-setting="askPermissionBeforeScan"></button></div>
+          <div class="row"><div><b>Local-first privacy</b><small>Analyze webpage DOM on-device and sync preferences to Firebase.</small></div><button class="toggle on" data-setting="localFirstPrivacy"></button></div>
+          <div class="row"><div><b>AI cloud analysis</b><small>Only send page information with consent.</small></div><button class="toggle" data-setting="aiCloudAnalysis"></button></div>
+          <div class="row"><div><b>Focus notifications</b><small>Cleanup and blocker alerts.</small></div><button class="toggle on" data-setting="focusNotifications"></button></div>
+        </div>
+        <div class="card">
+          <h3>Domain Whitelist</h3>
+          <p class="sub" style="margin:6px 0 12px">Whitelisted domains are skipped by saved hide rules and site blocking.</p>
+          <div class="inline-form">
+            <input id="whitelistInput" class="fg-input" placeholder="e.g. docs.google.com">
+            <button class="btn primary" id="addWhitelistBtn">Add domain</button>
+            <button class="btn" id="whitelistCurrentBtn">Whitelist current tab</button>
+          </div>
+          <div id="whitelistList" class="chip-list"></div>
+        </div>
+        <div class="card">
+          <h3>Protected Exclusion Rules</h3>
+          <p class="sub" style="margin:6px 0 12px">Elements matching these CSS selectors or keywords are protected from hiding.</p>
+          <div class="inline-form">
+            <input id="exclusionInput" class="fg-input" placeholder="Selector (.lesson-player) or keyword">
+            <select id="exclusionType" class="fg-select">
+              <option value="selector">CSS Selector</option>
+              <option value="keyword">Keyword</option>
+            </select>
+            <button class="btn primary" id="addExclusionBtn">Add rule</button>
+          </div>
+          <div id="exclusionList"></div>
+        </div>
+        <div class="card">
+          <h3>Firebase Cloud Account</h3>
+          <p class="sub" id="cloudSummary" style="margin:8px 0 12px">Synced with Firebase Firestore (focus-ai-7951e)</p>
+          <button class="btn" id="syncNowBtn">Sync to Firebase now</button>
+          <button class="btn" id="logoutBtn">Sign out</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="firebase.js"></script>
+<script src="auth.js"></script>
+<script src="db.js"></script>
+<script src="sidepanel.js"></script>
+</body>
+</html>
