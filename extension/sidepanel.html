@@ -77,7 +77,10 @@
           <div class="eyebrow">● FOCUSGUARD IS READY</div>
           <h2>Clean the noise. Keep the value.</h2>
           <p>Scan a webpage, pick distractions to hide, or restore everything in one simple place.</p>
-          <button class="btn primary" data-go="cleaner">✧ Open Distraction Remover</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn primary" data-go="cleaner">✧ Open Distraction Remover</button>
+            <button class="btn" type="button" data-open-website>Open website ↗</button>
+          </div>
         </div>
         <div class="stats">
           <div class="stat"><small>Pages cleaned</small><strong id="homePagesCleaned">0</strong><small id="homePagesSub">Scan a page to start</small></div>
@@ -299,6 +302,7 @@
           <h3>Firebase Cloud Account</h3>
           <p class="sub" id="cloudSummary" style="margin:8px 0 12px">Synced with Firebase Firestore (focus-ai-7951e)</p>
           <button class="btn" id="syncNowBtn">Sync to Firebase now</button>
+          <button class="btn" type="button" data-open-website>Open website ↗</button>
           <button class="btn" id="logoutBtn">Sign out</button>
         </div>
       </section>

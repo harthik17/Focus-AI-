@@ -1226,6 +1226,18 @@ async function renderStatsAndAssistant() {
   }
 }
 
+const WEBSITE_URL = "https://focus-ai-lyart.vercel.app/";
+
+document.querySelectorAll("[data-open-website]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (chrome?.tabs?.create) {
+      chrome.tabs.create({ url: WEBSITE_URL });
+    } else {
+      window.open(WEBSITE_URL, "_blank", "noopener");
+    }
+  });
+});
+
 document.getElementById("syncNowBtn")?.addEventListener("click", async () => {
   await syncSettingsToBackend();
   toast("All workspace data synced to Firebase");
